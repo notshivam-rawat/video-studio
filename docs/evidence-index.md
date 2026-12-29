@@ -1,6 +1,6 @@
 # Evidence index
 
-Actual local evidence files. Browser screenshots are live captures; test logs and JSON are raw records.
+Actual local evidence files. Browser screenshots are live captures; JSON and test logs record actual runs.
 
 ## evidence/ci
 
@@ -16,6 +16,11 @@ Actual local evidence files. Browser screenshots are live captures; test logs an
 - [07-trivy-release3.json](../evidence/ci/07-trivy-release3.json)
 - [07-trivy-release3.txt](../evidence/ci/07-trivy-release3.txt)
 - [08-release3-functional-smoke.json](../evidence/ci/08-release3-functional-smoke.json)
+- [09-final-gitleaks.json](../evidence/ci/09-final-gitleaks.json)
+- [09-final-gitleaks.txt](../evidence/ci/09-final-gitleaks.txt)
+- [10-final-trivy-fs.json](../evidence/ci/10-final-trivy-fs.json)
+- [10-final-trivy-fs.txt](../evidence/ci/10-final-trivy-fs.txt)
+- [11-final-scan-summary.txt](../evidence/ci/11-final-scan-summary.txt)
 
 ## evidence/infrastructure
 

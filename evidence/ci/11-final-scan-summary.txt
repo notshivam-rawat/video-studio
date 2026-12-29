@@ -1,0 +1,7 @@
+# Final local scan summary
+
+Source checkpoint: ed20b6f (clean local clone; no .env or .env.db).
+Gitleaks: exit 0; 7 commits, no leaks.
+Trivy FS: exit 0; detected pom.xml and Dockerfile; 0 HIGH/CRITICAL vulnerabilities and 0 HIGH/CRITICAL misconfigurations in reported scope.
+Trivy POM warning: unresolved dependency versions may prevent child dependency enumeration. Separately scanned release-3 built image and Java JAR: zero HIGH/CRITICAL in reported scope.
+Remote CI not run; final push withheld at owner request.
