@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Application logs
+*.log
