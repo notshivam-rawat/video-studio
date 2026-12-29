@@ -1,0 +1,12 @@
+# Isolated fictional load-test stack only. Never apply to the normal project name.
+services:
+  db:
+    volumes:
+      - ./load/seed.sql:/docker-entrypoint-initdb.d/03-load.sql:ro
+  api:
+    environment:
+      STUDIO_LOAD_USERS: "50"
+      STUDIO_LOAD_PASSWORD: ${STUDIO_LOAD_PASSWORD:?Set synthetic load password}
+  worker:
+    environment:
+      SPRING_RABBITMQ_LISTENER_SIMPLE_CONCURRENCY: ${LOAD_WORKER_CONCURRENCY:-1}

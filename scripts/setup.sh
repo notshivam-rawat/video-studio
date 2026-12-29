@@ -10,4 +10,7 @@ fi
 if [[ ! -e .env.db ]]; then
   printf 'POSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 24)" > .env.db
 fi
+for key in GRAFANA_PASSWORD STUDIO_LOAD_PASSWORD BOT_CHALLENGE_SECRET; do
+  if ! grep -q "^$key=" .env; then printf '\n%s=%s\n' "$key" "$(openssl rand -hex 24)" >> .env; fi
+done
 docker compose config --quiet

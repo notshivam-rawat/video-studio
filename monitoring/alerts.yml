@@ -1,0 +1,33 @@
+groups:
+  - name: studio
+    rules:
+      - alert: FrontendJourneyBroken
+        expr: studio_frontend_contract_ok == 0 or up{job="frontend"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Frontend contract or API smoke check failing", action: "Check deployed frontend API base/edge; rollback if needed."}
+      - alert: WorkerUnavailable
+        expr: up{job="worker"} == 0 or (time() - studio_worker_last_poll_seconds > 30)
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Worker is down or DB polling stalled", action: "Inspect worker logs, RabbitMQ and DB; restore worker."}
+      - alert: QueueBacklog
+        expr: studio_jobs{state="QUEUED"} > 20
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "More than 20 jobs are queued", action: "Inspect queue consumer health and scale capacity."}
+      - alert: ApiServerErrors
+        expr: sum(rate(http_server_requests_seconds_count{job="api",status=~"5.."}[2m])) > 0.1
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "API server errors above threshold", action: "Trace request IDs in API logs and inspect dependencies."}
+      - alert: RepeatedAuthorizationFailures
+        expr: sum(increase(http_server_requests_seconds_count{job="api",status=~"401|403|404",uri=~"/api/.*"}[2m])) > 10
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: "Repeated rejected API requests", action: "Review access logs and isolate abusive test client."}
+      - alert: AbnormalApiVolume
+        expr: sum(rate(http_server_requests_seconds_count{job="api",uri=~"/api/.*"}[2m])) > 10
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: "Abnormal API request rate", action: "Check Nginx rate limits and investigate source."}

@@ -1,0 +1,142 @@
+[
+  {
+    "Query": "up",
+    "Status": "success",
+    "Result": [
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "smoke:9101",
+          "job": "frontend"
+        },
+        "value": [
+          1798570269.998,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "api:8080",
+          "job": "api"
+        },
+        "value": [
+          1798570269.998,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "worker:8080",
+          "job": "worker"
+        },
+        "value": [
+          1798570269.998,
+          "1"
+        ]
+      }
+    ]
+  },
+  {
+    "Query": "studio_frontend_contract_ok",
+    "Status": "success",
+    "Result": [
+      {
+        "metric": {
+          "__name__": "studio_frontend_contract_ok",
+          "instance": "smoke:9101",
+          "job": "frontend"
+        },
+        "value": [
+          1798570272.408,
+          "1"
+        ]
+      }
+    ]
+  },
+  {
+    "Query": "studio_jobs",
+    "Status": "success",
+    "Result": [
+      {
+        "metric": {
+          "__name__": "studio_jobs",
+          "instance": "worker:8080",
+          "job": "worker",
+          "state": "FAILED"
+        },
+        "value": [
+          1798570272.804,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "studio_jobs",
+          "instance": "worker:8080",
+          "job": "worker",
+          "state": "QUEUED"
+        },
+        "value": [
+          1798570272.804,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "studio_jobs",
+          "instance": "worker:8080",
+          "job": "worker",
+          "state": "RUNNING"
+        },
+        "value": [
+          1798570272.804,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "studio_jobs",
+          "instance": "worker:8080",
+          "job": "worker",
+          "state": "SUCCEEDED"
+        },
+        "value": [
+          1798570272.804,
+          "5"
+        ]
+      }
+    ]
+  },
+  {
+    "Query": "studio_worker_last_poll_seconds",
+    "Status": "success",
+    "Result": [
+      {
+        "metric": {
+          "__name__": "studio_worker_last_poll_seconds",
+          "instance": "worker:8080",
+          "job": "worker"
+        },
+        "value": [
+          1798570273.03,
+          "1798570259"
+        ]
+      }
+    ]
+  },
+  {
+    "Query": "sum(rate(http_server_requests_seconds_count{job=\"api\"}[2m]))",
+    "Status": "success",
+    "Result": [
+      {
+        "metric": {},
+        "value": [
+          1798570273.161,
+          "0.06627452287320314"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+flowchart LR
+  U["Fictional browser / test client"] -->|"HTTP loopback (TLS required in production)"| E["Nginx edge: rate limit, private-route block, bot proof"]
+  E --> CH["Local signed proof-of-work service"]
+  E --> A["Spring Boot API: Auth, CSRF, idempotency, credits"]
+  A -->|"studio_app / RLS"| D[("PostgreSQL: owner-scoped jobs")]
+  D <-->|"lease & status only"| W["Separate Spring worker"]
+  W <-->|"durable queue / retries"| Q[("RabbitMQ")]
+  S["Frontend contract probe"] --> E
+  P["Prometheus + alerts"] --> A
+  P --> W
+  P --> S
+  G["Grafana (local read-only viewer)"] --> P
+  CI["CI: tests, secret/dependency/image scans"] -->|"tagged release"| A
+  CI --> W

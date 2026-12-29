@@ -1,0 +1,44 @@
+[
+  {
+    "test": "normal client ping",
+    "status": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "test": "crawler without proof blocked",
+    "status": 403,
+    "expected": 403,
+    "pass": true
+  },
+  {
+    "test": "challenge issued",
+    "status": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "test": "proof accepted",
+    "status": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "test": "crawler after valid proof",
+    "status": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "test": "nonce replay rejected",
+    "status": 409,
+    "expected": 409,
+    "pass": true
+  },
+  {
+    "test": "proof does not grant application login",
+    "status": 401,
+    "expected": "401 or 302/303 login redirect",
+    "pass": true
+  }
+]

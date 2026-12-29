@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "studio_frontend_contract_ok",
+          "instance": "smoke:9101",
+          "job": "frontend"
+        },
+        "value": [
+          1798570737.93,
+          "1"
+        ]
+      }
+    ]
+  }
+}

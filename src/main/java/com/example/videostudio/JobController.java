@@ -16,6 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 @RequestMapping("/api")
 public class JobController {
     private final JdbcTemplate db;
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(JobController.class);
 
     public JobController(JdbcTemplate db) {
         this.db = db;
@@ -74,6 +75,7 @@ public class JobController {
         UUID id = UUID.randomUUID();
         db.update("INSERT INTO video_jobs(id, owner_name, request_key) VALUES (?, ?, ?)",
                   id, name, key);
+        log.info("Accepted job {}", id);
         return Map.of("jobId", id);
     }
 

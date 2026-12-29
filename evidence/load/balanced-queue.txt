@@ -1,0 +1,16 @@
+Phase=balanced
+Worker concurrency=2
+Image=loadtest
+Elapsed seconds=65
+k6 exit=0
+   state   | count 
+-----------+-------
+ QUEUED    |    46
+ RUNNING   |     2
+ SUCCEEDED |     2
+(3 rows)
+
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages_ready	messages_unacknowledged	consumers
+video.jobs	46	2	2

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="590" viewBox="0 0 1080 590" role="img" aria-labelledby="title desc">
+<title id="title">Measured 50-user load test comparison</title><desc id="desc">Three measured trials. All accepted 50 jobs. API p95 rose with more consumers but completed jobs increased.</desc>
+<rect width="1080" height="590" fill="#101b2e"/><text x="46" y="56" fill="#f3f8ff" font-family="Arial" font-size="30" font-weight="bold">Video Studio | Measured load test</text>
+<text x="46" y="91" fill="#bdd3ea" font-family="Arial" font-size="18">50 fictional users per phase • 50/50 accepted • 0/100 HTTP failures in every phase</text>
+<rect x="42" y="125" width="485" height="360" rx="12" fill="#192d45"/><rect x="553" y="125" width="485" height="360" rx="12" fill="#192d45"/>
+<text x="64" y="164" fill="#e3f0ff" font-family="Arial" font-size="20" font-weight="bold">Generate POST p95 (seconds)</text>
+<text x="575" y="164" fill="#e3f0ff" font-family="Arial" font-size="20" font-weight="bold">Jobs succeeded at observed snapshot</text>
+<g font-family="Arial" font-size="17" fill="#c6d5e8">
+<text x="66" y="219">1 consumer</text><text x="66" y="305">2 consumers</text><text x="66" y="391">3 consumers</text>
+<text x="577" y="219">1 consumer · 65s</text><text x="577" y="305">2 consumers · 65s</text><text x="577" y="391">3 consumers · 74s</text></g>
+<rect x="66" y="236" width="105" height="27" rx="4" fill="#38bdf8"/><rect x="66" y="322" width="243" height="27" rx="4" fill="#fbbf24"/><rect x="66" y="408" width="359" height="27" rx="4" fill="#fb7185"/>
+<g fill="#f3f8ff" font-family="Arial" font-size="16" font-weight="bold"><text x="181" y="256">5.01s</text><text x="319" y="342">11.59s</text><text x="435" y="428">17.10s</text></g>
+<rect x="577" y="236" width="108" height="27" rx="4" fill="#38bdf8"/><rect x="577" y="322" width="216" height="27" rx="4" fill="#fbbf24"/><rect x="577" y="408" width="324" height="27" rx="4" fill="#fb7185"/>
+<g fill="#f3f8ff" font-family="Arial" font-size="16" font-weight="bold"><text x="697" y="256">1</text><text x="805" y="342">2</text><text x="913" y="428">3</text></g>
+<text x="46" y="527" fill="#e3f0ff" font-family="Arial" font-size="18">More consumers drained more jobs but API latency regressed on this shared 6 GB laptop.</text>
+<text x="46" y="554" fill="#a9c1dc" font-family="Arial" font-size="15">Observed times differ for the 3-consumer trial; see raw k6 summaries and queue snapshots.</text>
+</svg>

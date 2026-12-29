@@ -1,0 +1,9 @@
+flowchart TD
+    R["Demo risk map"] --> H["HIGH: cross-owner access"]
+    R --> M["MEDIUM: high-rate extraction"]
+    R --> S["HIGH: credentials in artifacts"]
+    R --> F["HIGH: credits lost/replayed"]
+    H --> HC["Owner predicate + RLS; evidence/security/07-access-denied.png"]
+    M --> MC["Nginx rate limit; 40 direct accepted; 6 edge 429 in bounded test"]
+    S --> SC["Ignored env, placeholder example, CI scan; no secret values logged"]
+    F --> FC["Idempotency key + state-derived balance; queue screenshots"]

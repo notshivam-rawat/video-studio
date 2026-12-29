@@ -1,0 +1,42 @@
+[
+  {
+    "Test": "Owner access",
+    "Status": 200,
+    "Expected": 200
+  },
+  {
+    "Test": "Cross-owner",
+    "Status": 404,
+    "Expected": 404
+  },
+  {
+    "Test": "Metrics direct (local debug only)",
+    "Status": 200,
+    "Expected": 200
+  },
+  {
+    "Test": "Metrics blocked at edge",
+    "Status": 404,
+    "Expected": 404
+  },
+  {
+    "Test": "Dot env path blocked",
+    "Status": 404,
+    "Expected": 404
+  },
+  {
+    "Test": "Direct before edge",
+    "Status": "200",
+    "Count": 40
+  },
+  {
+    "Test": "Edge after control",
+    "Status": "200",
+    "Count": 34
+  },
+  {
+    "Test": "Edge after control",
+    "Status": "429",
+    "Count": 6
+  }
+]

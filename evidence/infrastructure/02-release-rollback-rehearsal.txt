@@ -1,0 +1,78 @@
+sha256:e9a51b210f46055cf45afcf556a13d7a8cf6b785471db988a3ae5def095b19ec
+sha256:507ebe3bdacf23dfe720740939406535302fd14ca3f4e0eb80ce1a66cef9a1dc
+time="2026-12-30T00:45:07+05:30" level=warning msg="Found orphan containers (videostudio-smoke-1, videostudio-grafana-1, videostudio-prometheus-1, videostudio-edge-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container videostudio-api-1 Recreate 
+ Container videostudio-worker-1 Recreate 
+ Container videostudio-api-1 Recreated 
+ Container videostudio-worker-1 Recreated 
+ Container videostudio-db-1 Starting 
+ Container videostudio-mq-1 Starting 
+ Container videostudio-db-1 Started 
+ Container videostudio-db-1 Waiting 
+ Container videostudio-mq-1 Started 
+ Container videostudio-mq-1 Waiting 
+ Container videostudio-db-1 Healthy 
+ Container videostudio-api-1 Starting 
+ Container videostudio-api-1 Started 
+ Container videostudio-mq-1 Healthy 
+ Container videostudio-worker-1 Starting 
+ Container videostudio-worker-1 Started 
+ Container videostudio-mq-1 Waiting 
+ Container videostudio-api-1 Waiting 
+ Container videostudio-worker-1 Waiting 
+ Container videostudio-db-1 Waiting 
+ Container videostudio-mq-1 Healthy 
+ Container videostudio-api-1 Healthy 
+ Container videostudio-db-1 Healthy 
+ Container videostudio-worker-1 Healthy 
+[2026-12-30T00:45:55.5354986+05:30] release-2 verified: /actuator/health UP, /api/ping 200; image=videostudio:release-2 sha256:e9a51b210f46055cf45afcf556a13d7a8cf6b785471db988a3ae5def095b19ec
+sha256:507ebe3bdacf23dfe720740939406535302fd14ca3f4e0eb80ce1a66cef9a1dc
+time="2026-12-30T00:45:57+05:30" level=warning msg="Found orphan containers (videostudio-smoke-1, videostudio-grafana-1, videostudio-prometheus-1, videostudio-edge-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container videostudio-mq-1 Running 
+ Container videostudio-db-1 Running 
+ Container videostudio-api-1 Recreate 
+ Container videostudio-worker-1 Recreate 
+ Container videostudio-api-1 Recreated 
+ Container videostudio-worker-1 Recreated 
+ Container videostudio-db-1 Waiting 
+ Container videostudio-mq-1 Waiting 
+ Container videostudio-mq-1 Healthy 
+ Container videostudio-db-1 Healthy 
+ Container videostudio-worker-1 Starting 
+ Container videostudio-api-1 Starting 
+ Container videostudio-worker-1 Started 
+ Container videostudio-api-1 Started 
+ Container videostudio-worker-1 Waiting 
+ Container videostudio-db-1 Waiting 
+ Container videostudio-mq-1 Waiting 
+ Container videostudio-api-1 Waiting 
+ Container videostudio-worker-1 Healthy 
+ Container videostudio-api-1 Healthy 
+ Container videostudio-mq-1 Healthy 
+ Container videostudio-db-1 Healthy 
+[2026-12-30T00:46:27.0927676+05:30] dev verified: /actuator/health UP, /api/ping 200; image=videostudio:dev sha256:507ebe3bdacf23dfe720740939406535302fd14ca3f4e0eb80ce1a66cef9a1dc
+time="2026-12-30T00:46:28+05:30" level=warning msg="Found orphan containers (videostudio-smoke-1, videostudio-grafana-1, videostudio-prometheus-1, videostudio-edge-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container videostudio-db-1 Running 
+ Container videostudio-mq-1 Running 
+ Container videostudio-worker-1 Recreate 
+ Container videostudio-api-1 Recreate 
+ Container videostudio-api-1 Recreated 
+ Container videostudio-worker-1 Recreated 
+ Container videostudio-db-1 Waiting 
+ Container videostudio-mq-1 Waiting 
+ Container videostudio-mq-1 Healthy 
+ Container videostudio-db-1 Healthy 
+ Container videostudio-worker-1 Starting 
+ Container videostudio-api-1 Starting 
+ Container videostudio-worker-1 Started 
+ Container videostudio-api-1 Started 
+ Container videostudio-api-1 Waiting 
+ Container videostudio-worker-1 Waiting 
+ Container videostudio-db-1 Waiting 
+ Container videostudio-mq-1 Waiting 
+ Container videostudio-api-1 Healthy 
+ Container videostudio-db-1 Healthy 
+ Container videostudio-worker-1 Healthy 
+ Container videostudio-mq-1 Healthy 
+[2026-12-30T00:47:13.6647831+05:30] release-2 verified: /actuator/health UP, /api/ping 200; image=videostudio:release-2 sha256:e9a51b210f46055cf45afcf556a13d7a8cf6b785471db988a3ae5def095b19ec
+Named volumes preserved. No volume deletion or destructive schema migration.

@@ -1,0 +1,23 @@
+{
+  "Test": "Wrong endpoint for synthetic probe only",
+  "Started": "2026-12-30T00:24:15.4188294+05:30",
+  "Observed": "2026-12-30T00:25:51.9113465+05:30",
+  "ElapsedSeconds": 93,
+  "Alerts": [
+    {
+      "labels": {
+        "alertname": "FrontendJourneyBroken",
+        "instance": "smoke:9101",
+        "job": "frontend",
+        "severity": "critical"
+      },
+      "annotations": {
+        "action": "Check deployed frontend API base/edge; rollback if needed.",
+        "summary": "Frontend contract or API smoke check failing"
+      },
+      "state": "firing",
+      "activeAt": "2026-12-29T18:54:34.001664985Z",
+      "value": "0e+00"
+    }
+  ]
+}

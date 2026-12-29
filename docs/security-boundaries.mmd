@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph Untrusted["Untrusted clients"]
+    A["Alice / Bob (fictional)"]
+    B["Automated client"]
+  end
+  subgraph Edge["Loopback demo trust boundary"]
+    E["Nginx: rate limits, safe methods, deny private paths, bot proof"]
+    API["API: authentication + CSRF + owner checks"]
+    E --> CH["Challenge: signed nonce, replay check, proof cookie"]
+    E --> API
+  end
+  subgraph Private["Private service network"]
+    DB[("Postgres: RLS + role grants")]
+    W["Worker: limited job update role"]
+    MQ[("RabbitMQ: auth, internal only")]
+    P["Metrics / monitoring"]
+    W <--> MQ
+    W --> DB
+    P --> W
+  end
+  A --> E
+  B --> E
+  API -->|"owner scoped transaction"| DB
+  P --> API
+  X["Browser bundle: public UI logic only"] --> A
+  C["CI secret scanning / local env secrets"] -.-> API

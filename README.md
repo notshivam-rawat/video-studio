@@ -18,4 +18,16 @@ Use a unique tag per release: `./scripts/deploy.ps1 -Tag release-1` (or `bash sc
 Database and API debug ports bind to loopback; queue is internal. This is a single-host demo, not production high availability. Use HTTPS, proper identity management, secret vault and network isolation in production.
 
 ## AI assistance
-ChatGPT was used for explanations, review, implementation assistance, automation, documentation and evidence organization. The repository owner must independently review and reproduce the relevant checks before claiming independent verification. No invented measurement or screenshot is presented as a test result.
+[Disclosure and independent verification checklist](AI-ASSISTANCE.md).
+
+## Assignment deliverables
+- [Architecture](docs/architecture.mmd) · [Security boundaries](docs/security-boundaries.mmd) · [Risk map](docs/security-assessment.mmd)
+- [Monitoring setup](docs/monitoring.md) · [Live monitoring evidence](docs/monitoring-evidence.md)
+- [Security findings](docs/security-findings.md) · [Measured retest](docs/security-retest.md)
+- [Incident postmortem (3-page PDF)](docs/postmortem.pdf) · [Editable source](docs/postmortem.md) · [Incident runbook](docs/incident-runbook.md)
+- [CI release gates](docs/release-gates.md) · [Isolated load-test instructions](load/README.md) · [Measured load report](docs/load-test-report.md) · [Comparison chart](docs/load-test-comparison.svg)
+
+
+- [Submission readiness checklist](docs/submission-checklist.md)
+
+- [Evidence index](docs/evidence-index.md)

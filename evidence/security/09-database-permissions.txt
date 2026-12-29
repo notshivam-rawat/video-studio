@@ -1,0 +1,43 @@
+    rolname    | rolsuper | rolcreatedb | rolcreaterole 
+---------------+----------+-------------+---------------
+ studio_app    | f        | f           | f
+ studio_worker | f        | f           | f
+(2 rows)
+
+   relname    | relrowsecurity 
+--------------+----------------
+ studio_users | t
+ video_jobs   | t
+(2 rows)
+
+ worker_can_read_owner | worker_can_update_state | app_can_delete_jobs 
+-----------------------+-------------------------+---------------------
+ f                     | t                       | f
+(1 row)
+
+BEGIN
+SET
+ set_config 
+------------
+ bob
+(1 row)
+
+ alice_job_visible_to_bob 
+--------------------------
+                        0
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ set_config 
+------------
+ alice
+(1 row)
+
+ alice_job_visible_to_alice 
+----------------------------
+                          1
+(1 row)
+
+ROLLBACK

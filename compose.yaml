@@ -40,6 +40,7 @@ services:
       - "127.0.0.1:${API_PORT:-8080}:8080"
     environment:
       SPRING_PROFILES_ACTIVE: api
+      MANAGEMENT_HEALTH_RABBIT_ENABLED: "false"
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/videostudio
       SPRING_DATASOURCE_USERNAME: studio_app
       APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD}
@@ -54,7 +55,7 @@ services:
     build: .
     environment:
       SPRING_PROFILES_ACTIVE: worker
-      SPRING_MAIN_WEB_APPLICATION_TYPE: none
+      SPRING_MAIN_WEB_APPLICATION_TYPE: servlet
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/videostudio
       SPRING_DATASOURCE_USERNAME: studio_worker
       SPRING_DATASOURCE_PASSWORD: ${WORKER_DB_PASSWORD:?Set WORKER_DB_PASSWORD}
