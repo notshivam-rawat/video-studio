@@ -1,0 +1,8 @@
+\getenv app_password APP_DB_PASSWORD
+
+CREATE ROLE studio_app
+LOGIN
+NOSUPERUSER
+NOCREATEDB
+NOCREATEROLE
+PASSWORD :'app_password';
