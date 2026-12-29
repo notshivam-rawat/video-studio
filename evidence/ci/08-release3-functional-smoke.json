@@ -1,0 +1,68 @@
+{
+  "Image": "videostudio:release-3",
+  "FictionalAccount": "bob",
+  "AcceptedStatus": 202,
+  "JobId": "9d58ebfd-e797-4df1-bcb7-f0950f293dc7",
+  "RepeatedRequestSameJob": true,
+  "States": [
+    {
+      "At": "2026-12-30T01:22:04.3810447+05:30",
+      "State": "QUEUED",
+      "Attempts": 0
+    },
+    {
+      "At": "2026-12-30T01:22:08.5246492+05:30",
+      "State": "RUNNING",
+      "Attempts": 1
+    },
+    {
+      "At": "2026-12-30T01:22:12.6493947+05:30",
+      "State": "RUNNING",
+      "Attempts": 1
+    },
+    {
+      "At": "2026-12-30T01:22:16.7704293+05:30",
+      "State": "RUNNING",
+      "Attempts": 1
+    },
+    {
+      "At": "2026-12-30T01:22:20.8895599+05:30",
+      "State": "RUNNING",
+      "Attempts": 1
+    },
+    {
+      "At": "2026-12-30T01:22:25.0085830+05:30",
+      "State": "RUNNING",
+      "Attempts": 1
+    },
+    {
+      "At": "2026-12-30T01:22:29.1054466+05:30",
+      "State": "RUNNING",
+      "Attempts": 1
+    },
+    {
+      "At": "2026-12-30T01:22:33.6399592+05:30",
+      "State": "RUNNING",
+      "Attempts": 1
+    },
+    {
+      "At": "2026-12-30T01:22:37.8941163+05:30",
+      "State": "SUCCEEDED",
+      "Attempts": 1
+    }
+  ],
+  "Before": {
+    "initial": 5,
+    "held": 0,
+    "spent": 0,
+    "available": 5
+  },
+  "After": {
+    "initial": 5,
+    "held": 0,
+    "spent": 1,
+    "available": 4
+  },
+  "ExactlyOneCreditSpent": true,
+  "ReleasedHold": true
+}

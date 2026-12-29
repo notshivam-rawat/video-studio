@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,17 +37,17 @@ jobs:
       - name: Dependency and configuration vulnerabilities (blocking fixable high/critical)
         if: always()
         run: |
-          docker run --rm -v "$PWD:/workspace:ro" aquasec/trivy:0.64.1 fs --scanners vuln,misconfig --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 /workspace
+          docker run --rm -v trivy-cache:/root/.cache/trivy -v "$PWD:/workspace:ro" aquasec/trivy:0.64.1 --timeout 20m fs --scanners vuln,misconfig --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 /workspace
       - name: Container image scan (blocking fixable high/critical)
         if: ${{ always() && steps.build.outcome == 'success' }}
         run: |
           docker save videostudio:ci -o /tmp/videostudio-ci.tar
-          docker run --rm -v /tmp/videostudio-ci.tar:/image.tar:ro aquasec/trivy:0.64.1 image --input /image.tar --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
+          docker run --rm -v trivy-cache:/root/.cache/trivy -v /tmp/videostudio-ci.tar:/image.tar:ro aquasec/trivy:0.64.1 --timeout 20m image --input /image.tar --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
       - name: Informational all-severity image scan
         if: ${{ always() && steps.build.outcome == 'success' }}
         continue-on-error: true
         run: |
-          docker run --rm -v /tmp/videostudio-ci.tar:/image.tar:ro aquasec/trivy:0.64.1 image --input /image.tar --exit-code 0
+          docker run --rm -v trivy-cache:/root/.cache/trivy -v /tmp/videostudio-ci.tar:/image.tar:ro aquasec/trivy:0.64.1 --timeout 20m image --input /image.tar --exit-code 0
       - name: Preserve Java test report
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,0 +1,4 @@
+7:29PM INF Unknown SCM platform. Use --platform to include links in findings. host=
+7:29PM INF 6 commits scanned.
+7:29PM INF scanned ~175546 bytes (175.55 KB) in 9.99s
+7:29PM INF no leaks found

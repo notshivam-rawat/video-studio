@@ -1,0 +1,920 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2026-12-29T19:44:35.06086843Z",
+  "ArtifactName": "/image.tar",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 370164736,
+    "OS": {
+      "Family": "ubuntu",
+      "Name": "26.04"
+    },
+    "ImageID": "sha256:73b9e9359db5d4e264c1736425858c4eb40229bcdcd30d0a812f6fb7c1f619b3",
+    "DiffIDs": [
+      "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676",
+      "sha256:2faec1a7ba5675d02a8054de36490762767e2835908df06b02bb211480fea98c",
+      "sha256:d37b13832143df0a2af8af035bceee5358e9207db40c1f77bcc1f49fbc3987a9",
+      "sha256:a5906c871821e1010daaf3a8ea28cdb2a92852e179eda8cf25f824958302b00e",
+      "sha256:f0632bcf3e87d6aba0f02ef1157297b2f14213b3874decf3ddc70d6d5fd56060",
+      "sha256:222c269543504a2b541148210a1aab955d63ffea9900c3441af12e5b85580da5",
+      "sha256:bee87d779ae7da4f6a2831a792e25dc44e46872727313b3e9555d3edcc724d55",
+      "sha256:4ab2b7ac276f4e51ac8b0fe5e5313389786aafb9db4c726ede677466ceb1be39"
+    ],
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-12-29T18:53:55.467047836Z",
+      "history": [
+        {
+          "created": "2026-11-23T15:48:40.273761828Z",
+          "created_by": "umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.8938.tar --tag 26.04"
+        },
+        {
+          "created": "2026-11-23T15:48:40.727904528Z",
+          "created_by": "umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd",
+          "comment": "Set entrypoint",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-23T15:48:40.73786445Z",
+          "created_by": "umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash",
+          "comment": "Set default commands",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-23T15:48:40.747116775Z",
+          "created_by": "umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "comment": "Set default PATH for bare-based rock",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-23T15:48:40.75620736Z",
+          "created_by": "umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical\n\nUbuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.\nIt is the world's most popular operating system across public clouds and OpenStack clouds.\nIt is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.\nFast, secure and simple, Ubuntu powers millions of PCs worldwide.\n",
+          "comment": "Set labels",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-23T15:48:40.765074962Z",
+          "created_by": "umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical\n\nUbuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.\nIt is the world's most popular operating system across public clouds and OpenStack clouds.\nIt is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.\nFast, secure and simple, Ubuntu powers millions of PCs worldwide.\n",
+          "comment": "Set annotations",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-23T15:48:40.777644806Z",
+          "created_by": "umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.control_data.8938.tar",
+          "comment": "Add rock control metadata"
+        },
+        {
+          "created": "2026-12-02T05:05:09.076415419Z",
+          "created_by": "ENV JAVA_HOME=/opt/java/openjdk",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-02T05:05:09.076415419Z",
+          "created_by": "ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-02T05:05:09.076415419Z",
+          "created_by": "ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-02T05:05:09.076415419Z",
+          "created_by": "RUN /bin/sh -c set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo \"en_US.UTF-8 UTF-8\" \u003e\u003e /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-02T05:05:09.076415419Z",
+          "created_by": "ENV JAVA_VERSION=jdk-21.0.13.1+2",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-02T05:09:56.621657583Z",
+          "created_by": "RUN /bin/sh -c set -eux;     ARCH=\"$(dpkg --print-architecture)\";     case \"${ARCH}\" in        amd64)          ESUM='18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='7fbeba1a2ba03533657bf16655e642de7b32c1bf074a3e2eb406f7cfc0f29a14';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='bd196e3e017243173ad9a4fcf54abb5da91ebc9fca960578b1451dc6a3d6c48c';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo \"Unsupported arch: ${ARCH}\";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME=\"$(mktemp -d)\";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf \"${GNUPGHOME}\" /tmp/openjdk.tar.gz.sig;     echo \"${ESUM} */tmp/openjdk.tar.gz\" | sha256sum -c -;     mkdir -p \"$JAVA_HOME\";     tar --extract         --file /tmp/openjdk.tar.gz         --directory \"$JAVA_HOME\"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find \"$JAVA_HOME/lib\" -name '*.so' -exec dirname '{}' ';' | sort -u \u003e /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-02T05:09:56.730705906Z",
+          "created_by": "RUN /bin/sh -c set -eux;     echo \"Verifying install ...\";     echo \"java --version\"; java --version;     echo \"Complete.\" # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-02T05:09:56.758983556Z",
+          "created_by": "COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-02T05:09:56.758983556Z",
+          "created_by": "ENTRYPOINT [\"/__cacert_entrypoint.sh\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-29T17:22:05.101999363Z",
+          "created_by": "WORKDIR /app",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-29T18:53:55.467047836Z",
+          "created_by": "COPY /build/target/*.jar /app/studio.jar # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-29T18:53:55.467047836Z",
+          "created_by": "USER 10001:10001",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-29T18:53:55.467047836Z",
+          "created_by": "ENTRYPOINT [\"java\" \"-jar\" \"/app/studio.jar\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676",
+          "sha256:2faec1a7ba5675d02a8054de36490762767e2835908df06b02bb211480fea98c",
+          "sha256:d37b13832143df0a2af8af035bceee5358e9207db40c1f77bcc1f49fbc3987a9",
+          "sha256:a5906c871821e1010daaf3a8ea28cdb2a92852e179eda8cf25f824958302b00e",
+          "sha256:f0632bcf3e87d6aba0f02ef1157297b2f14213b3874decf3ddc70d6d5fd56060",
+          "sha256:222c269543504a2b541148210a1aab955d63ffea9900c3441af12e5b85580da5",
+          "sha256:bee87d779ae7da4f6a2831a792e25dc44e46872727313b3e9555d3edcc724d55",
+          "sha256:4ab2b7ac276f4e51ac8b0fe5e5313389786aafb9db4c726ede677466ceb1be39"
+        ]
+      },
+      "config": {
+        "Entrypoint": [
+          "java",
+          "-jar",
+          "/app/studio.jar"
+        ],
+        "Env": [
+          "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "JAVA_HOME=/opt/java/openjdk",
+          "LANG=en_US.UTF-8",
+          "LANGUAGE=en_US:en",
+          "LC_ALL=en_US.UTF-8",
+          "JAVA_VERSION=jdk-21.0.13.1+2"
+        ],
+        "Labels": {
+          "com.docker.compose.project": "videostudio",
+          "com.docker.compose.service": "api",
+          "com.docker.compose.version": "5.8.1",
+          "org.opencontainers.image.created": "2026-11-23T15:48:40.751463+00:00",
+          "org.opencontainers.image.description": "The Ubuntu container image maintained by Canonical\n\nUbuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.\nIt is the world's most popular operating system across public clouds and OpenStack clouds.\nIt is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.\nFast, secure and simple, Ubuntu powers millions of PCs worldwide.\n",
+          "org.opencontainers.image.title": "ubuntu",
+          "org.opencontainers.image.version": "26.04"
+        },
+        "User": "10001:10001",
+        "WorkingDir": "/app"
+      }
+    },
+    "Layers": [
+      {
+        "Size": 113018880,
+        "Digest": "sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
+        "DiffID": "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676"
+      },
+      {
+        "Size": 10240,
+        "Digest": "sha256:061e132f606220c8d42ae98242ab863bbc69f6f6c8c843fe203da74664d22264",
+        "DiffID": "sha256:2faec1a7ba5675d02a8054de36490762767e2835908df06b02bb211480fea98c"
+      },
+      {
+        "Size": 54280704,
+        "Digest": "sha256:c2d34507a29aed8a4733f9f854cc7e81fa9cb27ee8c29923bfcd8770ff548b99",
+        "DiffID": "sha256:d37b13832143df0a2af8af035bceee5358e9207db40c1f77bcc1f49fbc3987a9"
+      },
+      {
+        "Size": 165867520,
+        "Digest": "sha256:7665f818ddd2248c67cdf45e5b8142596baf1092aa85cebb35c24e28133d3ac5",
+        "DiffID": "sha256:a5906c871821e1010daaf3a8ea28cdb2a92852e179eda8cf25f824958302b00e"
+      },
+      {
+        "Size": 2560,
+        "Digest": "sha256:e47a06f485bbdbc76e9878afd041f0bf74d0384807c52c8973c09eb4f460ed9e",
+        "DiffID": "sha256:f0632bcf3e87d6aba0f02ef1157297b2f14213b3874decf3ddc70d6d5fd56060"
+      },
+      {
+        "Size": 7680,
+        "Digest": "sha256:8b57624ddccb995b389eece328582f77c3eac860d97b85518ee91e4b44e4852d",
+        "DiffID": "sha256:222c269543504a2b541148210a1aab955d63ffea9900c3441af12e5b85580da5"
+      },
+      {
+        "Size": 1536,
+        "Digest": "sha256:101658cfce1d146c875db811b025f7b708c531f1802d06d5712df1eee7a793c5",
+        "DiffID": "sha256:bee87d779ae7da4f6a2831a792e25dc44e46872727313b3e9555d3edcc724d55"
+      },
+      {
+        "Size": 36975616,
+        "Digest": "sha256:ae207b0612cdab1a1248ac384b077f56cd58c5f56302f3cc3f390eb828834f33",
+        "DiffID": "sha256:4ab2b7ac276f4e51ac8b0fe5e5313389786aafb9db4c726ede677466ceb1be39"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "/image.tar (ubuntu 26.04)",
+      "Class": "os-pkgs",
+      "Type": "ubuntu",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-136270",
+          "PkgID": "libc-bin@2.43-2ubuntu2.7",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc-bin@2.43-2ubuntu2.7?arch=amd64\u0026distro=ubuntu-26.04",
+            "UID": "91cc5522d6208e77"
+          },
+          "InstalledVersion": "2.43-2ubuntu2.7",
+          "FixedVersion": "2.43-2ubuntu2.8",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
+            "DiffID": "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-136270",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
+          "Description": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-184",
+            "CWE-270"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:110773",
+            "https://access.redhat.com/errata/RHSA-2026:110775",
+            "https://access.redhat.com/security/cve/CVE-2026-136270",
+            "https://bugzilla.redhat.com/2564231",
+            "https://bugzilla.redhat.com/2584374",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564231",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2584374",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
+            "https://errata.almalinux.org/10/ALSA-2026-110775.html",
+            "https://errata.rockylinux.org/RLSA-2026:110773",
+            "https://inbox.sourceware.org/libc-announce/14206363-8258-4547-8671-2bba7a6f0067@gotplt.org/T/#u",
+            "https://linux.oracle.com/cve/CVE-2026-136270.html",
+            "https://linux.oracle.com/errata/ELSA-2026-110819.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-136270",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD",
+            "https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7",
+            "https://ubuntu.com/security/notices/USN-9730-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-136270"
+          ],
+          "PublishedDate": "2026-12-08T18:22:36.737Z",
+          "LastModifiedDate": "2026-12-18T23:22:45.91Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-136270",
+          "PkgID": "libc-gconv-modules-extra@2.43-2ubuntu2.7",
+          "PkgName": "libc-gconv-modules-extra",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc-gconv-modules-extra@2.43-2ubuntu2.7?arch=amd64\u0026distro=ubuntu-26.04",
+            "UID": "9da9761aa1cdb2d8"
+          },
+          "InstalledVersion": "2.43-2ubuntu2.7",
+          "FixedVersion": "2.43-2ubuntu2.8",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
+            "DiffID": "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-136270",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
+          "Description": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-184",
+            "CWE-270"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:110773",
+            "https://access.redhat.com/errata/RHSA-2026:110775",
+            "https://access.redhat.com/security/cve/CVE-2026-136270",
+            "https://bugzilla.redhat.com/2564231",
+            "https://bugzilla.redhat.com/2584374",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564231",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2584374",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
+            "https://errata.almalinux.org/10/ALSA-2026-110775.html",
+            "https://errata.rockylinux.org/RLSA-2026:110773",
+            "https://inbox.sourceware.org/libc-announce/14206363-8258-4547-8671-2bba7a6f0067@gotplt.org/T/#u",
+            "https://linux.oracle.com/cve/CVE-2026-136270.html",
+            "https://linux.oracle.com/errata/ELSA-2026-110819.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-136270",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD",
+            "https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7",
+            "https://ubuntu.com/security/notices/USN-9730-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-136270"
+          ],
+          "PublishedDate": "2026-12-08T18:22:36.737Z",
+          "LastModifiedDate": "2026-12-18T23:22:45.91Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-136270",
+          "PkgID": "libc6@2.43-2ubuntu2.7",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/libc6@2.43-2ubuntu2.7?arch=amd64\u0026distro=ubuntu-26.04",
+            "UID": "fe7a13bec10b1f34"
+          },
+          "InstalledVersion": "2.43-2ubuntu2.7",
+          "FixedVersion": "2.43-2ubuntu2.8",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
+            "DiffID": "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-136270",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
+          "Description": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-184",
+            "CWE-270"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:110773",
+            "https://access.redhat.com/errata/RHSA-2026:110775",
+            "https://access.redhat.com/security/cve/CVE-2026-136270",
+            "https://bugzilla.redhat.com/2564231",
+            "https://bugzilla.redhat.com/2584374",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564231",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2584374",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
+            "https://errata.almalinux.org/10/ALSA-2026-110775.html",
+            "https://errata.rockylinux.org/RLSA-2026:110773",
+            "https://inbox.sourceware.org/libc-announce/14206363-8258-4547-8671-2bba7a6f0067@gotplt.org/T/#u",
+            "https://linux.oracle.com/cve/CVE-2026-136270.html",
+            "https://linux.oracle.com/errata/ELSA-2026-110819.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-136270",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD",
+            "https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7",
+            "https://ubuntu.com/security/notices/USN-9730-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-136270"
+          ],
+          "PublishedDate": "2026-12-08T18:22:36.737Z",
+          "LastModifiedDate": "2026-12-18T23:22:45.91Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-136270",
+          "PkgID": "locales@2.43-2ubuntu2.7",
+          "PkgName": "locales",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/locales@2.43-2ubuntu2.7?arch=all\u0026distro=ubuntu-26.04",
+            "UID": "699b83696c895b38"
+          },
+          "InstalledVersion": "2.43-2ubuntu2.7",
+          "FixedVersion": "2.43-2ubuntu2.8",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:c2d34507a29aed8a4733f9f854cc7e81fa9cb27ee8c29923bfcd8770ff548b99",
+            "DiffID": "sha256:d37b13832143df0a2af8af035bceee5358e9207db40c1f77bcc1f49fbc3987a9"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-136270",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
+          "Description": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-184",
+            "CWE-270"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:110773",
+            "https://access.redhat.com/errata/RHSA-2026:110775",
+            "https://access.redhat.com/security/cve/CVE-2026-136270",
+            "https://bugzilla.redhat.com/2564231",
+            "https://bugzilla.redhat.com/2584374",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564231",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2584374",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
+            "https://errata.almalinux.org/10/ALSA-2026-110775.html",
+            "https://errata.rockylinux.org/RLSA-2026:110773",
+            "https://inbox.sourceware.org/libc-announce/14206363-8258-4547-8671-2bba7a6f0067@gotplt.org/T/#u",
+            "https://linux.oracle.com/cve/CVE-2026-136270.html",
+            "https://linux.oracle.com/errata/ELSA-2026-110819.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-136270",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD",
+            "https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7",
+            "https://ubuntu.com/security/notices/USN-9730-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-136270"
+          ],
+          "PublishedDate": "2026-12-08T18:22:36.737Z",
+          "LastModifiedDate": "2026-12-18T23:22:45.91Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-150246",
+          "PkgID": "login.defs@1:4.17.4-2ubuntu3",
+          "PkgName": "login.defs",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/login.defs@4.17.4-2ubuntu3?arch=all\u0026distro=ubuntu-26.04\u0026epoch=1",
+            "UID": "154885a7573512ad"
+          },
+          "InstalledVersion": "1:4.17.4-2ubuntu3",
+          "FixedVersion": "1:4.17.4-2ubuntu3.2",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
+            "DiffID": "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-150246",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Title": "shadow-utils: shadow-utils: LPE via AccountsService and shadow-utils - Prefix symlink race to root",
+          "Description": "A flaw was found in shadow-utils. The prefix option processing in the account\nmanagement utilities scans the full command line for the \"--prefix\" option before\nparsing their normal options, and confuses an attacker-controlled argument that\nbegins with \"--prefix=\" as the filesystem prefix for account databases. A local\nattacker able to control a string that a privileged process passes as an argument\nto usermod, such as a user's real name stored by AccountsService, could use this\nflaw, along with a symbolic link race, to overwrite the system password file and\ngain root privileges.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-88"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.8
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/12/15/1",
+            "https://access.redhat.com/errata/RHSA-2026:117530",
+            "https://access.redhat.com/errata/RHSA-2026:118837",
+            "https://access.redhat.com/errata/RHSA-2026:121299",
+            "https://access.redhat.com/errata/RHSA-2026:121604",
+            "https://access.redhat.com/security/cve/CVE-2026-150246",
+            "https://bugzilla.redhat.com/2596984",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2596984",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-150246",
+            "https://errata.almalinux.org/10/ALSA-2026-118837.html",
+            "https://errata.rockylinux.org/RLSA-2026:121604",
+            "https://github.com/Hexxit6/lpe-prefix-symlink",
+            "https://gitlab.freedesktop.org/accountsservice/accountsservice/-/work_items/157",
+            "https://linux.oracle.com/cve/CVE-2026-150246.html",
+            "https://linux.oracle.com/errata/ELSA-2026-121604.html",
+            "https://lists.debian.org/debian-lts-announce/2026/12/msg00033.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-150246",
+            "https://ubuntu.com/security/notices/USN-9867-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-150246"
+          ],
+          "PublishedDate": "2026-12-15T18:17:58.823Z",
+          "LastModifiedDate": "2026-12-22T18:19:36.733Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-150246",
+          "PkgID": "passwd@1:4.17.4-2ubuntu3",
+          "PkgName": "passwd",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/ubuntu/passwd@4.17.4-2ubuntu3?arch=amd64\u0026distro=ubuntu-26.04\u0026epoch=1",
+            "UID": "d61c6d2bb067e36"
+          },
+          "InstalledVersion": "1:4.17.4-2ubuntu3",
+          "FixedVersion": "1:4.17.4-2ubuntu3.2",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
+            "DiffID": "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676"
+          },
+          "SeveritySource": "ubuntu",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-150246",
+          "DataSource": {
+            "ID": "ubuntu",
+            "Name": "Ubuntu CVE Tracker",
+            "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
+          },
+          "Title": "shadow-utils: shadow-utils: LPE via AccountsService and shadow-utils - Prefix symlink race to root",
+          "Description": "A flaw was found in shadow-utils. The prefix option processing in the account\nmanagement utilities scans the full command line for the \"--prefix\" option before\nparsing their normal options, and confuses an attacker-controlled argument that\nbegins with \"--prefix=\" as the filesystem prefix for account databases. A local\nattacker able to control a string that a privileged process passes as an argument\nto usermod, such as a user's real name stored by AccountsService, could use this\nflaw, along with a symbolic link race, to overwrite the system password file and\ngain root privileges.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-88"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.8
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/12/15/1",
+            "https://access.redhat.com/errata/RHSA-2026:117530",
+            "https://access.redhat.com/errata/RHSA-2026:118837",
+            "https://access.redhat.com/errata/RHSA-2026:121299",
+            "https://access.redhat.com/errata/RHSA-2026:121604",
+            "https://access.redhat.com/security/cve/CVE-2026-150246",
+            "https://bugzilla.redhat.com/2596984",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2596984",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-150246",
+            "https://errata.almalinux.org/10/ALSA-2026-118837.html",
+            "https://errata.rockylinux.org/RLSA-2026:121604",
+            "https://github.com/Hexxit6/lpe-prefix-symlink",
+            "https://gitlab.freedesktop.org/accountsservice/accountsservice/-/work_items/157",
+            "https://linux.oracle.com/cve/CVE-2026-150246.html",
+            "https://linux.oracle.com/errata/ELSA-2026-121604.html",
+            "https://lists.debian.org/debian-lts-announce/2026/12/msg00033.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-150246",
+            "https://ubuntu.com/security/notices/USN-9867-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-150246"
+          ],
+          "PublishedDate": "2026-12-15T18:17:58.823Z",
+          "LastModifiedDate": "2026-12-22T18:19:36.733Z"
+        }
+      ]
+    },
+    {
+      "Target": "Java",
+      "Class": "lang-pkgs",
+      "Type": "jar"
+    },
+    {
+      "Target": "usr/bin/pebble",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-97044",
+          "PkgID": "stdlib@v1.27.3",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.3",
+            "UID": "b10267a7944790c7"
+          },
+          "InstalledVersion": "v1.27.3",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
+            "DiffID": "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97044",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Title": "net/http: golang: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion",
+          "Description": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "azure": 3,
+            "bitnami": 3,
+            "oracle-oval": 3,
+            "redhat": 3
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-97044",
+            "https://advisory.echohq.com/cve/CVE-2026-97044",
+            "https://go.dev/cl/851666",
+            "https://go.dev/cl/851765",
+            "https://go.dev/cl/868821",
+            "https://go.dev/cl/868822",
+            "https://go.dev/issue/82374",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://linux.oracle.com/cve/CVE-2026-97044.html",
+            "https://linux.oracle.com/errata/ELSA-2026-121178.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-97044",
+            "https://pkg.go.dev/vuln/GO-2026-7051",
+            "https://www.cve.org/CVERecord?id=CVE-2026-97044"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.41Z",
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97048",
+          "PkgID": "stdlib@v1.27.3",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.3",
+            "UID": "b10267a7944790c7"
+          },
+          "InstalledVersion": "v1.27.3",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
+            "DiffID": "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97048",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Title": "A maliciously-crafted Content-Type or Content-Disposition header could ...",
+          "Description": "A maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-1325"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 3,
+            "oracle-oval": 3
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://go.dev/cl/870223",
+            "https://go.dev/issue/83243",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://linux.oracle.com/cve/CVE-2026-97048.html",
+            "https://linux.oracle.com/errata/ELSA-2026-121178.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-97048",
+            "https://pkg.go.dev/vuln/GO-2026-7037"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.653Z",
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97049",
+          "PkgID": "stdlib@v1.27.3",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.3",
+            "UID": "b10267a7944790c7"
+          },
+          "InstalledVersion": "v1.27.3",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
+            "DiffID": "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97049",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Title": "A Content-Disposition header containing a small field and/or file name ...",
+          "Description": "A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-401"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 2,
+            "oracle-oval": 3
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "https://go.dev/cl/870224",
+            "https://go.dev/issue/83244",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://linux.oracle.com/cve/CVE-2026-97049.html",
+            "https://linux.oracle.com/errata/ELSA-2026-121178.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-97049",
+            "https://pkg.go.dev/vuln/GO-2026-7039"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.75Z",
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97050",
+          "PkgID": "stdlib@v1.27.3",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.3",
+            "UID": "b10267a7944790c7"
+          },
+          "InstalledVersion": "v1.27.3",
+          "FixedVersion": "1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
+            "DiffID": "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97050",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Title": "When using the ReportErrorsWithLegacySemantics(true) option (always se ...",
+          "Description": "When using the ReportErrorsWithLegacySemantics(true) option (always set by encoding/json, off by default in encoding/json/v2), a malicious input could cause decoding to construct a large number of error values, leading to CPU and/or memory consumption disproportionate to the input size.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-405"
+          ],
+          "VendorSeverity": {
+            "bitnami": 3,
+            "oracle-oval": 3
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://go.dev/cl/870225",
+            "https://go.dev/cl/871243",
+            "https://go.dev/issue/83251",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://linux.oracle.com/cve/CVE-2026-97050.html",
+            "https://linux.oracle.com/errata/ELSA-2026-121666.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-97050",
+            "https://pkg.go.dev/vuln/GO-2026-7038"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.867Z",
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97053",
+          "PkgID": "stdlib@v1.27.3",
+          "PkgName": "stdlib",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.3",
+            "UID": "b10267a7944790c7"
+          },
+          "InstalledVersion": "v1.27.3",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f",
+            "DiffID": "sha256:3c7800c452bd4c947dec045a278222202f8c9ab67626452146456aa02ca85676"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97053",
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Title": "Under certain circumstances, an HTTPS proxy could observe the content  ...",
+          "Description": "Under certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was improperly placed in the client connection pool under the address of the target host. A subsequent encrypted HTTPS request to that target would then be sent directly to the proxy.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-923"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 1,
+            "oracle-oval": 3
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "https://go.dev/cl/865664",
+            "https://go.dev/cl/865947",
+            "https://go.dev/cl/867325",
+            "https://go.dev/issue/83349",
+            "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI",
+            "https://linux.oracle.com/cve/CVE-2026-97053.html",
+            "https://linux.oracle.com/errata/ELSA-2026-121178.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-97053",
+            "https://pkg.go.dev/vuln/GO-2026-7049"
+          ],
+          "PublishedDate": "2026-12-10T22:21:08.98Z",
+          "LastModifiedDate": "2026-12-18T23:23:48.647Z"
+        }
+      ]
+    }
+  ]
+}

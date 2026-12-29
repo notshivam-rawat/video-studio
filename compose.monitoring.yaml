@@ -52,5 +52,11 @@ services:
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
     depends_on:
       - prometheus
+  incident-fixture:
+    profiles: ["incident-drill"]
+    image: python:3.12-alpine
+    command: ["python","/app/incident-fixture.py"]
+    volumes:
+      - ./monitoring/incident-fixture.py:/app/incident-fixture.py:ro
 volumes:
   prometheus-data:

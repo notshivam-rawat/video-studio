@@ -1,4 +1,4 @@
-# Video Studio — fictional DevSecOps demo
+``# Video Studio — fictional DevSecOps demo
 
 A local Spring Boot (Java 21) application, PostgreSQL, RabbitMQ and separate worker. It simulates video generation for 30 seconds; it does not call paid AI services or use real customer data.
 
@@ -31,3 +31,5 @@ Database and API debug ports bind to loopback; queue is internal. This is a sing
 - [Submission readiness checklist](docs/submission-checklist.md)
 
 - [Evidence index](docs/evidence-index.md)
+
+- [Final requirements cross-check](docs/final-requirements-check.md) · [Actual container scan and remediation](docs/container-scan-report.md)

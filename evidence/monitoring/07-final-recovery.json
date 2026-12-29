@@ -1,0 +1,53 @@
+{
+  "Checked": "2026-12-30T01:28:21.5591686+05:30",
+  "Targets": [
+    {
+      "metric": {
+        "__name__": "up",
+        "instance": "smoke:9101",
+        "job": "frontend"
+      },
+      "value": [
+        1798574303.698,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "instance": "api:8080",
+        "job": "api"
+      },
+      "value": [
+        1798574303.698,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "instance": "worker:8080",
+        "job": "worker"
+      },
+      "value": [
+        1798574303.698,
+        "1"
+      ]
+    }
+  ],
+  "FrontendContract": [
+    {
+      "metric": {
+        "__name__": "studio_frontend_contract_ok",
+        "instance": "smoke:9101",
+        "job": "frontend"
+      },
+      "value": [
+        1798574305.868,
+        "1"
+      ]
+    }
+  ],
+  "Alerts": [],
+  "Api": "UP"
+}

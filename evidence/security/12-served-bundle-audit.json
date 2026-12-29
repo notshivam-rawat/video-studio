@@ -1,0 +1,25 @@
+[
+  {
+    "ServedPath": "/",
+    "HttpStatus": 200,
+    "Bytes": 1956,
+    "PublicApiRoutes": [
+      "/api/ping"
+    ],
+    "LiteralLocalCredentialMatches": 0,
+    "AbsoluteLoopbackApiUrlFound": false
+  },
+  {
+    "ServedPath": "/jobs.js",
+    "HttpStatus": 200,
+    "Bytes": 1968,
+    "PublicApiRoutes": [
+      "/api/credits",
+      "/api/csrf",
+      "/api/generate",
+      "/api/jobs/"
+    ],
+    "LiteralLocalCredentialMatches": 0,
+    "AbsoluteLoopbackApiUrlFound": false
+  }
+]

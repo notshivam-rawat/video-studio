@@ -1,10 +1,21 @@
-# Genuine evidence index
+# Evidence index
 
-Evidence consists of original candidate screenshots, real automated browser captures, and actual machine-generated result files. The later browser captures are not presented as manual candidate screenshots. Contact-sheet previews are not part of the raw evidence.
+Actual local evidence files. Browser screenshots are live captures; test logs and JSON are raw records.
 
 ## evidence/ci
 
 - [01-local-maven-tests.txt](../evidence/ci/01-local-maven-tests.txt)
+- [02-gitleaks.json](../evidence/ci/02-gitleaks.json)
+- [02-gitleaks.txt](../evidence/ci/02-gitleaks.txt)
+- [03-trivy-fs.json](../evidence/ci/03-trivy-fs.json)
+- [03-trivy-fs.txt](../evidence/ci/03-trivy-fs.txt)
+- [04-trivy-image.txt](../evidence/ci/04-trivy-image.txt)
+- [05-local-scan-status.txt](../evidence/ci/05-local-scan-status.txt)
+- [06-trivy-image-retry.json](../evidence/ci/06-trivy-image-retry.json)
+- [06-trivy-image-retry.txt](../evidence/ci/06-trivy-image-retry.txt)
+- [07-trivy-release3.json](../evidence/ci/07-trivy-release3.json)
+- [07-trivy-release3.txt](../evidence/ci/07-trivy-release3.txt)
+- [08-release3-functional-smoke.json](../evidence/ci/08-release3-functional-smoke.json)
 
 ## evidence/infrastructure
 
@@ -30,6 +41,11 @@ Evidence consists of original candidate screenshots, real automated browser capt
 - [02-alert-firing.png](../evidence/monitoring/02-alert-firing.png)
 - [03-grafana-dashboard.png](../evidence/monitoring/03-grafana-dashboard.png)
 - [04-alert-recovery.json](../evidence/monitoring/04-alert-recovery.json)
+- [05-request-job-trace.jsonl](../evidence/monitoring/05-request-job-trace.jsonl)
+- [06-exact-frontend-incident-run.txt](../evidence/monitoring/06-exact-frontend-incident-run.txt)
+- [06-exact-frontend-incident.json](../evidence/monitoring/06-exact-frontend-incident.json)
+- [06-exact-frontend-incident.png](../evidence/monitoring/06-exact-frontend-incident.png)
+- [07-final-recovery.json](../evidence/monitoring/07-final-recovery.json)
 
 ## evidence/queue
 
@@ -60,3 +76,4 @@ Evidence consists of original candidate screenshots, real automated browser capt
 - [10-bot-challenge-page.png](../evidence/security/10-bot-challenge-page.png)
 - [10-bot-challenge-retest.json](../evidence/security/10-bot-challenge-retest.json)
 - [11-edge-regression.json](../evidence/security/11-edge-regression.json)
+- [12-served-bundle-audit.json](../evidence/security/12-served-bundle-audit.json)

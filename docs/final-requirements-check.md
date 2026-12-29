@@ -1,0 +1,23 @@
+# Final assignment requirements cross-check
+
+| Brief requirement | Evidence / location | Verified status |
+|---|---|---|
+| 1. Async POST 202 with job ID, separate worker, queue, 30s simulation, job status, safe retries | src/main, jobs.sql, compose.yaml, evidence/queue | Tested; queue running/succeeded/failed, idempotent repeated request, failed credit release, crash job recovered with 2 attempts |
+| 2. Reproducible Compose, configuration, no secrets, deploy/rollback | .env.example, scripts/setup*, deploy*, rollback*, evidence/infrastructure/02-release-rollback-rehearsal.txt | Config/build and actual release-2 → dev → release-2 health/ping verified, job remained intact; release-3 functional check after remediation |
+| 3. Request/error rate, latency, queue/job failure/worker health | monitoring/, evidence/monitoring | Live Prometheus 3 targets up, Grafana 8 panels (initial screenshot; failure-rate expression corrected and verified), 6 Prometheus rules |
+| 3. Incident alert within five minutes | evidence/monitoring/02-alert-firing.json, 02-alert-firing.png, 06-exact-frontend-incident.json | Actual 93s wrong-probe test; exact isolated healthy-ping but wrong served localhost API fixture fired in 86s |
+| 3. Structured logs with request and job ID | evidence/monitoring/05-request-job-trace.jsonl | Same real fictional job UUID links API requestId to worker attempt and completion |
+| 4. 50 concurrent users, throughput/latency/failure/queue and measured before/after | load/, evidence/load/, docs/load-test-report.md | Three actual 50-user trials: 150/150 jobs accepted, 0/300 HTTP failures; latency increase versus queue drain honestly reported |
+| 5. Blameless 2–4 page postmortem, reconciliation, actions/owners | docs/postmortem.pdf, docs/postmortem.md | 3-page PDF rendered and visually checked; fictional timeline/impact, refund dry-run and eight prioritized actions |
+| 6. Attack surface, frontend network/bundle, auth, owner protection | docs/security-findings.md, docs/security-retest.md, evidence/security/07*,08*,12* | Actual authenticated A/B access 200/404; served HTML/JS inspected for literal local credentials and localhost misconfiguration, no matches |
+| 6. Database/security roles and storage | evidence/security/09-database-permissions.txt, jobs.sql | RLS enabled, least privilege confirmed, Alice/Bob row isolation; no object storage or Supabase used (N/A) |
+| 6. Edge controls and controlled scraping/automation test | monitoring/nginx.conf, monitoring/challenge.py, evidence/security/08*,10*,11* | Private metrics path 200 direct vs 404 edge; bounded direct/edge burst 40/40 vs 31/40 and 9x429; local signed proof challenge 7/7, replay rejected and app login not bypassed; no real managed WAF/production TLS |
+| 6. Visual findings/risk map and two before/after fixes | docs/security-assessment.mmd, security-findings.md, security-retest.md | Editable visual source and actual before/after edge/rate results |
+| 7. Dependency, secret, image scans; release gate policy and alerts | .github/workflows/security.yml, docs/release-gates.md, evidence/ci | Actual local Gitleaks, Trivy FS and image scan; 11 HIGH → 0 after runtime change; 2 local Java tests passed. 2 security alert rules configured. No remote CI run by owner request. |
+| 7. Incident response runbook | docs/incident-runbook.md | Triage, containment, evidence preservation, remediation, recovery and communications |
+| Architecture visuals | docs/architecture.mmd, security-boundaries.mmd, diagrams.md | Editable system/security architecture and risk map; private service/trust boundaries marked |
+| Monitoring evidence | evidence/monitoring/02-alert-firing.png,03-grafana-dashboard.png | Actual browser captures of live alert and dashboard |
+| AI disclosure and final handoff | AI-ASSISTANCE.md, docs/evidence-index.md | Honest disclosure; candidate must independently review and submit; final GitHub push deliberately not performed |
+
+## Explicit limitations
+Single constrained local host, fictional data and local HTTP loopback. No real Cloudflare account/domain, production TLS, distributed rate-limit store, mature bot challenge or external alert routing. Local proof-of-work is educational and user-agent selection spoofable. No real video generation, customer data or external service testing. No claims about full queue drain in 65 seconds, production-scale capacity or zero vulnerabilities of unscanned components. Local scans use the recorded database and scope; remote CI must be verified after the owner's separate push approval. Final release-3 functional service test is distinct from release-2 benchmark measurements. No hiring form submission.

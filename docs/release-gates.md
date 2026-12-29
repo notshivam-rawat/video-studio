@@ -4,3 +4,5 @@ CI checks defined in .github/workflows/security.yml: Java tests, container build
 Security alerts are configured in monitoring/alerts.yml: repeated authorization failures and abnormal API volume, plus frontend failure, worker failure, queue backlog and API errors. Prometheus local alert states are visible at http://localhost:9090/alerts. Alert delivery to a real on-call channel is not configured in this fictional demo. A production system needs authenticated alert routing, incident ownership and notification tests.
 
 Scans are real only when their actual logs/CI result are captured. A configured scanner is not proof of no vulnerabilities.
+
+Actual local verification is in [container-scan-report.md](container-scan-report.md). CI has not been pushed or executed remotely per owner instruction.
