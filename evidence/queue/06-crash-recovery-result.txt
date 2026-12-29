@@ -1,0 +1,8 @@
+Recorded live read-only query from the local demo database, after the original worker-stop screenshot.
+SQL: SELECT id,state,attempts FROM video_jobs WHERE id='8e2eac98-785a-43b0-8afb-2efb95df1068';
+Result:
+                  id                  |   state   | attempts
+--------------------------------------+-----------+----------
+ 8e2eac98-785a-43b0-8afb-2efb95df1068 | SUCCEEDED |        2
+(1 row)
+This is the same job shown RUNNING in 13-crash-job-running.png before the worker stop.

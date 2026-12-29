@@ -1,25 +1,75 @@
 services:
   db:
     image: postgres:17-alpine
-
     env_file: .env.db
-
     environment:
       POSTGRES_DB: videostudio
       APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD}
-
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?Set WORKER_DB_PASSWORD}
     ports:
-      - "127.0.0.1:5433:5432"
-
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
-
+      - ./jobs.sql:/docker-entrypoint-initdb.d/02-jobs.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d videostudio"]
-      interval: 3s
-      timeout: 3s
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "videostudio"]
+      interval: 5s
+      timeout: 5s
       retries: 20
+
+  mq:
+    image: rabbitmq:4-alpine
+    user: rabbitmq
+    hostname: studio-mq
+    environment:
+      RABBITMQ_DEFAULT_USER: studio
+      RABBITMQ_DEFAULT_PASS: ${MQ_PASSWORD:?Set MQ_PASSWORD}
+    volumes:
+      - mqdata:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /var/lib/rabbitmq/.erlang.cookie && rabbitmq-diagnostics -q ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  api:
+    image: videostudio:${STUDIO_TAG:-dev}
+    build: .
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: api
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/videostudio
+      SPRING_DATASOURCE_USERNAME: studio_app
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD}
+      ALICE_PASSWORD: ${ALICE_PASSWORD:?Set ALICE_PASSWORD}
+      BOB_PASSWORD: ${BOB_PASSWORD:?Set BOB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    image: videostudio:${STUDIO_TAG:-dev}
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: worker
+      SPRING_MAIN_WEB_APPLICATION_TYPE: none
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/videostudio
+      SPRING_DATASOURCE_USERNAME: studio_worker
+      SPRING_DATASOURCE_PASSWORD: ${WORKER_DB_PASSWORD:?Set WORKER_DB_PASSWORD}
+      SPRING_RABBITMQ_HOST: mq
+      SPRING_RABBITMQ_USERNAME: studio
+      SPRING_RABBITMQ_PASSWORD: ${MQ_PASSWORD:?Set MQ_PASSWORD}
+      SPRING_RABBITMQ_LISTENER_SIMPLE_PREFETCH: "1"
+      SPRING_RABBITMQ_LISTENER_SIMPLE_DEFAULT_REQUEUE_REJECTED: "false"
+      DEMO_MODE: ${DEMO_MODE:-normal}
+    depends_on:
+      db:
+        condition: service_healthy
+      mq:
+        condition: service_healthy
 
 volumes:
   pgdata:
+  mqdata:
