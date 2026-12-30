@@ -1,35 +1,47 @@
-``# Video Studio — fictional DevSecOps demo
+# Video Studio
 
-A local Spring Boot (Java 21) application, PostgreSQL, RabbitMQ and separate worker. It simulates video generation for 30 seconds; it does not call paid AI services or use real customer data.
+A small Java Spring Boot project that simulates video generation locally using PostgreSQL, RabbitMQ and a separate worker. The job takes about 30 seconds to simulate. No paid AI services or real users are involved.
 
-## Run locally
-Prerequisites: Docker Desktop/Compose and Git; Java 21 for Maven development.
-- Windows PowerShell: `./scripts/setup.ps1`; Bash: `bash scripts/setup.sh`. These create random local secrets only if the files do not exist. On Windows, use PowerShell 7. Keep `.env` and `.env.db` private; never commit either.
-- `docker compose up -d --build --wait`
-- Open http://localhost:8080 and sign in as fictional Alice or Bob using the corresponding locally generated password.
-- `docker compose ps`; `docker compose logs --tail 50 api worker`.
+## Running the project
 
-## Queue and credits
-POST /api/generate accepts a UUID Idempotency-Key and returns HTTP 202 and a job ID. GET /api/jobs/{id} is scoped to the authenticated owner. The database locks the owner's row before reservation, and a unique (owner, request key) constraint deduplicates retries. QUEUED/RUNNING holds a credit; SUCCEEDED spends it; FAILED releases it. The worker claims queued work atomically, retries at most three attempts, and reconciles expired RUNNING leases and old queued jobs. RabbitMQ is private; the DB remains the source of truth. Duplicate delivery is harmless because a claim only succeeds from QUEUED. First attempts can be deliberately failed in this fictional demo through DEMO_MODE=once or always.
-Evidence is in evidence/queue/ and evidence/security/. Screenshots are real captured local tests; the worker-stop screenshot is paired with the exact recovered job's database query.
+Requirements: Git, Docker Desktop with Compose, and Java 21 for local Maven development.
 
-## Deployment and rollback
-Use a unique tag per release: `./scripts/deploy.ps1 -Tag release-1` (or `bash scripts/deploy.sh release-1`). Verify the local UI, API and health before promotion. Roll back to a **known existing** image: `./scripts/rollback.ps1 -Tag release-1` (or the Bash counterpart). Rollback changes image only, preserves named DB/queue volumes, and assumes schema compatibility. Do not use `down -v` on an existing installation. Schema init scripts only run on a fresh database; later schema changes require reviewed migrations and backups.
-Database and API debug ports bind to loopback; queue is internal. This is a single-host demo, not production high availability. Use HTTPS, proper identity management, secret vault and network isolation in production.
+1. Run ./scripts/setup.ps1 in PowerShell 7 (or bash scripts/setup.sh on Linux). This creates private local configuration files.
+2. Run docker compose up -d --build --wait.
+3. Open http://localhost:8080 and sign in as a fictional demo user using the locally configured password.
 
-## AI assistance
-[Disclosure and independent verification checklist](AI-ASSISTANCE.md).
+To enable the edge, Grafana and Prometheus, run:
 
-## Assignment deliverables
-- [Visual architecture, trust boundaries, risk map and job lifecycle](docs/diagrams.md)
-- [Monitoring setup](docs/monitoring.md) · [Live monitoring evidence](docs/monitoring-evidence.md)
-- [Security findings](docs/security-findings.md) · [Measured retest](docs/security-retest.md)
-- [Incident postmortem (3-page PDF)](docs/postmortem.pdf) · [Editable source](docs/postmortem.md) · [Incident runbook](docs/incident-runbook.md)
-- [CI release gates](docs/release-gates.md) · [Isolated load-test instructions](load/README.md) · [Measured load report](docs/load-test-report.md) · [Comparison chart](docs/load-test-comparison.svg)
+~~~sh
+docker compose -f compose.yaml -f compose.monitoring.yaml up -d --no-build --wait
+~~~
 
+Open the edge at http://localhost:8081, Grafana at http://localhost:3000 and Prometheus at http://localhost:9090. These services are local only.
 
-- [Submission readiness checklist](docs/submission-checklist.md)
+## How the jobs work
 
-- [Evidence index](docs/evidence-index.md)
+The API accepts a generation request with an idempotency key and returns HTTP 202 and a job ID. QUEUED and RUNNING jobs hold a credit. A successful job spends one credit; a failed job releases it. The worker can retry a job up to three attempts and recover queued jobs or expired leases. The database is the source of truth, so duplicate messages cannot claim an already-running job.
 
-- [Final requirements cross-check](docs/final-requirements-check.md) · [Actual container scan and remediation](docs/container-scan-report.md)
+## Deployment
+
+Use a new image tag with ./scripts/deploy.ps1 -Tag release-1 (or bash scripts/deploy.sh release-1). To roll back, use ./scripts/rollback.ps1 -Tag with an existing known-good tag (or the Bash script). Never delete the database or queue volumes for a rollback. See the actual [rollback rehearsal](evidence/infrastructure/02-release-rollback-rehearsal.txt).
+
+## Assignment results
+
+| Task | Files / evidence |
+|---|---|
+| 1. Queue and credits | [Job tests](evidence/queue/) and [ownership check](evidence/security/07-access-denied.png) |
+| 2. Deployment | Compose, Dockerfile, scripts and [rollback test](evidence/infrastructure/) |
+| 3. Monitoring | [Monitoring report](docs/monitoring-report.md) |
+| 4. Load testing | [50-user report](docs/load-test-report.md) and [comparison chart](docs/load-test-comparison.svg) |
+| 5. Incident | [Postmortem (PDF)](docs/postmortem.pdf) |
+| 6. Application security | [Security report](docs/security-report.md) |
+| 7. DevSecOps | CI workflow, [security checks](docs/security-report.md), [incident runbook](docs/incident-runbook.md) |
+
+## Diagrams
+
+[System architecture](docs/architecture.svg) | [Trust boundaries](docs/security-boundaries.svg) | [Security risk map](docs/security-assessment.svg)
+
+## Notes
+
+This is a single-laptop demo, not a production security or performance guarantee. Actual results and limitations are included in the reports. Keep .env and .env.db private. See [AI assistance disclosure](AI-ASSISTANCE.md).

@@ -1,5 +1,0 @@
-Local checkpoint: b5b1192
-Gitleaks exit: 0
-Trivy filesystem exit: 0
-Trivy image exit: 1
-No remote CI run; no GitHub push. Trivy exit=0 indicates scanner completed, not zero findings.
