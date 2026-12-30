@@ -44,4 +44,4 @@ Use a new image tag with ./scripts/deploy.ps1 -Tag release-1 (or bash scripts/de
 
 ## Notes
 
-This is a single-laptop demo, not a production security or performance guarantee. Actual results and limitations are included in the reports. Keep .env and .env.db private. See [AI assistance disclosure](AI-ASSISTANCE.md).
+This is a single-laptop demo, not a production security or performance guarantee. Actual results and limitations are included in the reports. Keep .env and .env.db private. 
