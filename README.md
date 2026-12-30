@@ -21,7 +21,7 @@ Database and API debug ports bind to loopback; queue is internal. This is a sing
 [Disclosure and independent verification checklist](AI-ASSISTANCE.md).
 
 ## Assignment deliverables
-- [Architecture](docs/architecture.mmd) · [Security boundaries](docs/security-boundaries.mmd) · [Risk map](docs/security-assessment.mmd)
+- [Visual architecture, trust boundaries, risk map and job lifecycle](docs/diagrams.md)
 - [Monitoring setup](docs/monitoring.md) · [Live monitoring evidence](docs/monitoring-evidence.md)
 - [Security findings](docs/security-findings.md) · [Measured retest](docs/security-retest.md)
 - [Incident postmortem (3-page PDF)](docs/postmortem.pdf) · [Editable source](docs/postmortem.md) · [Incident runbook](docs/incident-runbook.md)

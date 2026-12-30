@@ -15,7 +15,7 @@
 | 6. Visual findings/risk map and two before/after fixes | docs/security-assessment.mmd, security-findings.md, security-retest.md | Editable visual source and actual before/after edge/rate results |
 | 7. Dependency, secret, image scans; release gate policy and alerts | .github/workflows/security.yml, docs/release-gates.md, evidence/ci | Actual local Gitleaks, Trivy FS and image scan; 11 HIGH → 0 after runtime change; 2 local Java tests passed. 2 security alert rules configured. No remote CI run by owner request. |
 | 7. Incident response runbook | docs/incident-runbook.md | Triage, containment, evidence preservation, remediation, recovery and communications |
-| Architecture visuals | docs/architecture.mmd, security-boundaries.mmd, diagrams.md | Editable system/security architecture and risk map; private service/trust boundaries marked |
+| Architecture visuals | docs/architecture.mmd, security-boundaries.mmd, diagrams.md | Visual SVG diagrams and original editable Mermaid source; service/trust boundaries marked; job and credit lifecycle visual added |
 | Monitoring evidence | evidence/monitoring/02-alert-firing.png,03-grafana-dashboard.png | Actual browser captures of live alert and dashboard |
 | AI disclosure and final handoff | AI-ASSISTANCE.md, docs/evidence-index.md | Honest disclosure; candidate must independently review and submit; final GitHub push deliberately not performed |
 
